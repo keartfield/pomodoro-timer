@@ -1,0 +1,290 @@
+/* Import Chingolo Pro - the actual BRAUN logo font */
+@font-face {
+  font-family: 'Chingolo Pro';
+  src: url('./assets/fonts/Chingolo Pro.TTF') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --primary-color: #C6BEAC;
+  --secondary-color: #FFFFFF;
+  --tertiary-color: #000000;
+  --accent-color: #FF5D1F;
+  --focus-color: #FF5D1F;
+  --break-color: #34C759;
+  --button-color: #8e8e93;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background: var(--primary-color);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.5s ease;
+}
+
+body.break-mode {
+  background: linear-gradient(135deg, #e8f5e8 0%, #d4e8d4 100%);
+}
+
+body.gradient-animation {
+  animation: breathingColor 8s ease-in-out infinite;
+}
+
+@keyframes breathingColor {
+  0% { 
+    background: #34C759; 
+  }
+  25% { 
+    background: #4ade80; 
+  }
+  50% { 
+    background: #22c55e; 
+  }
+  75% { 
+    background: #2da44e; 
+  }
+  100% { 
+    background: #34C759; 
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 560px;
+  padding: 20px;
+}
+
+.pomodoro-app {
+  background: var(--secondary-color);
+  border-radius: 20px;
+  padding: 40px 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  position: relative;
+}
+
+.accent-dot {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 8px;
+  height: 8px;
+  background: var(--focus-color);
+  border-radius: 50%;
+  z-index: 2;
+  transition: background 0.3s ease;
+}
+
+.break-mode .accent-dot {
+  background: var(--break-color);
+}
+
+.black-dot {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 20px;
+  height: 20px;
+  background: var(--tertiary-color);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.app-title {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.app-title h1 {
+  margin: 0;
+}
+
+.braun-logo {
+  /* Use the actual BRAUN logo font - Chingolo Pro */
+  font-family: 'Chingolo Pro', 'Arial Black', sans-serif;
+  font-size: 40px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: var(--tertiary-color);
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+}
+
+/* BRAUN-style protruding A */
+.letter-a {
+  font-family: 'Chingolo Pro', 'Arial Black', sans-serif;
+  display: inline-block;
+  position: relative;
+  top: 5px;
+  transform: scaleY(1.4);
+  transform-origin: bottom;
+}
+
+.status-indicator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.mode-display {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--tertiary-color);
+  letter-spacing: 2px;
+}
+
+.session-counter {
+  font-size: 14px;
+  color: var(--tertiary-color);
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+.display {
+  margin: 40px 0;
+  position: relative;
+}
+
+.time-display {
+  font-size: 64px;
+  font-weight: 300;
+  color: var(--tertiary-color);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -2px;
+}
+
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 80px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--focus-color);
+  color: var(--secondary-color);
+}
+
+.btn-primary:hover {
+  background: #e54d0f;
+}
+
+.break-mode .btn-primary {
+  background: var(--break-color);
+}
+
+.break-mode .btn-primary:hover {
+  background: #2da44e;
+}
+
+.btn-secondary {
+  background: var(--button-color);
+  color: var(--secondary-color);
+}
+
+.btn-secondary:hover {
+  background: #7d7d82;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn:disabled:hover {
+  transform: none;
+}
+
+.settings-panel {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.setting-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--tertiary-color);
+  font-weight: 500;
+}
+
+.setting-item label {
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.setting-item input {
+  width: 50px;
+  padding: 4px 8px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  text-align: center;
+  font-size: 12px;
+  outline: none;
+}
+
+.setting-item input:focus {
+  border-color: var(--focus-color);
+}
+
+@media (max-width: 560px) {
+  .pomodoro-app {
+    padding: 40px 20px;
+  }
+  
+  .time-display {
+    font-size: 48px;
+  }
+  
+  
+  .controls {
+    gap: 10px;
+  }
+  
+  .btn {
+    padding: 10px 18px;
+    font-size: 12px;
+    min-width: 70px;
+  }
+  
+  .settings-panel {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+}
